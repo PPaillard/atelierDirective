@@ -1,0 +1,10 @@
+.promo {
+  color: green;
+}
+.no-price {
+  color: gray;
+  font-style: italic;
+}
+.regular {
+  color: #222;
+}

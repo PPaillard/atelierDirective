@@ -1,0 +1,31 @@
+<!-- Produits sans prix -->
+<h2>Produits sans prix</h2>
+<ul>
+  @for (product of products; track product.id) { @if(!product.price) {
+  <li [ngStyle]="{ 'font-weight': 600 }" [ngClass]="'no-price'">
+    {{ product.name }} - Prix à définir
+  </li>
+  } } @empty {
+  <li>Aucun produit dans cette liste</li>
+  }
+</ul>
+
+<!-- Produits en promo ! -->
+<h2>Produits en promo</h2>
+<ul>
+  @for (product of products; track product.id) { @if(product.promo){
+  <li [ngClass]="'promo'">{{ product.name }} - A saisir</li>
+  } } @empty {
+  <li>Aucun produit dans cette liste</li>
+  }
+</ul>
+
+<!-- Produit avec prix sans promo -->
+<h2>Produits avec prix sans promo</h2>
+<ul>
+  @for (product of products; track product.id) { @if(product.price && !product.promo) {
+  <li [ngClass]="'regular'">{{ product.name }}</li>
+  } } @empty {
+  <li>Aucun produit dans cette liste</li>
+  }
+</ul>
